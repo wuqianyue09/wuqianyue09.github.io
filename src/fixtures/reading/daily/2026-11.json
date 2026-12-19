@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "month": "2026-11",
+  "days": [
+    {
+      "date": "2026-11-30",
+      "paperCount": 2,
+      "totalMinutes": 45,
+      "papers": [
+        {
+          "title": "Reading Curves in Small Samples",
+          "authors": [
+            "Iris Park"
+          ]
+        },
+        {
+          "title": "Stable Attention in Long Sequences",
+          "authors": [
+            "Mira Lin",
+            "Evan Xu",
+            "Lena Ortiz"
+          ]
+        }
+      ]
+    }
+  ]
+}

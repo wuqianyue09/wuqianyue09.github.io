@@ -16,7 +16,7 @@ export const publications: TimelineEntry[] = [
   },
 ];
 
-export const researchInterests = "The theoretical foundations of machine learning, with a focus on Transformer architectures, attention mechanisms, and kernel methods and approximation.";
+export const researchInterests = "I study the theoretical foundations of machine learning, with a focus on Transformer architectures, attention mechanisms, kernel methods, and approximation.";
 
 // Education dates represent enrollment, matching the start-date convention.
 export const education: TimelineEntry[] = [

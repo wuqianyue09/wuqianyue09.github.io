@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "month": "2026-12",
+  "days": [
+    {
+      "date": "2026-12-18",
+      "paperCount": 2,
+      "totalMinutes": 60,
+      "papers": [
+        {
+          "title": "How Sampling Changes the Geometry of a Kernel Matrix",
+          "authors": [
+            "Nora Chen",
+            "Felix Wu"
+          ]
+        },
+        {
+          "title": "Stable Attention in Long Sequences",
+          "authors": [
+            "Mira Lin",
+            "Evan Xu",
+            "Lena Ortiz"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "paperCount": 2,
+      "totalMinutes": 25,
+      "papers": [
+        {
+          "title": "How Sampling Changes the Geometry of a Kernel Matrix",
+          "authors": [
+            "Nora Chen",
+            "Felix Wu"
+          ]
+        },
+        {
+          "title": "随机投影与高维数据的几何结构",
+          "authors": [
+            "林晨",
+            "周宇"
+          ]
+        }
+      ]
+    }
+  ]
+}

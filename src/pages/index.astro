@@ -27,35 +27,26 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
       </header>
 
       <div class="intro">
-        <p>I study statistics and machine learning.</p>
         <p>
           I’m a master’s student in Applied Statistics at
           <a href="https://english.bnuzh.edu.cn/">Beijing Normal University at Zhuhai</a>.
           I hope to pursue a PhD in Machine Learning or Statistics.
         </p>
-        <p>
-          You can find me on <a href="https://github.com/wuqianyue09">GitHub</a>
-          and <a href="https://www.zhihu.com/people/wuqianyue">Zhihu</a>.
-        </p>
+        <p>{researchInterests}</p>
       </div>
-
-      <section aria-labelledby="interests-heading">
-        <h2 id="interests-heading">Research Interests</h2>
-        <p class="interests-copy">{researchInterests}</p>
-      </section>
-
-      <Timeline
-        id="research-experience"
-        title="Research Experience"
-        entries={researchExperience}
-        emptyMessage="Research Experience will be added here."
-      />
 
       <Timeline
         id="education"
-        title="Education Background"
+        title="Background"
         entries={education}
         emptyMessage="Education details will be added here."
+      />
+
+      <Timeline
+        id="research-experience"
+        title="Research"
+        entries={researchExperience}
+        emptyMessage="Research Experience will be added here."
       />
 
       <Timeline
@@ -64,6 +55,23 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
         entries={publications}
         emptyMessage="Coming soon."
       />
+
+      <section class="fade-list" aria-labelledby="reading-heading">
+        <h2 id="reading-heading">Reading</h2>
+        <a class="link-row fade-row" href={`${base}/reading/`}>
+          <span>Reading Log</span> <span class="link-meta" aria-hidden="true">→</span>
+        </a>
+      </section>
+
+      <section class="fade-list" aria-labelledby="elsewhere-heading">
+        <h2 id="elsewhere-heading">Elsewhere</h2>
+        <a class="link-row fade-row" href="https://github.com/wuqianyue09">
+          <span>GitHub</span> <span class="link-meta">wuqianyue09 ↗</span>
+        </a>
+        <a class="link-row fade-row" href="https://www.zhihu.com/people/wuqianyue">
+          <span>Zhihu</span> <span class="link-meta">wuqianyue ↗</span>
+        </a>
+      </section>
 
       <LocalTime />
     </main>

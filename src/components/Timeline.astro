@@ -39,7 +39,7 @@ const entryUrl = (href: string) => href.startsWith("/") && !href.startsWith("//"
               const Tag = entry.href ? "a" : "div";
               return (
                 <li>
-                  <Tag class:list={["entry", { "entry-link": entry.href }]} href={entry.href ? entryUrl(entry.href) : undefined}>
+                  <Tag class:list={["entry", "fade-row", { "entry-link": entry.href }]} href={entry.href ? entryUrl(entry.href) : undefined}>
                     <span class="entry-title">
                       {entry.title}
                       {entry.subtitle && <span class="entry-subtitle">{entry.subtitle}</span>}
@@ -64,20 +64,13 @@ const entryUrl = (href: string) => href.startsWith("/") && !href.startsWith("//"
   ul { list-style: none; padding: 0; margin: 0; }
   li + li { background: linear-gradient(var(--rule), var(--rule)) top / 100% 1px no-repeat; }
   .entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 20px; padding: 8px 0; text-decoration: none; }
-  .entry-title { overflow-wrap: anywhere; transition: opacity 140ms ease; }
+  .entry-title { overflow-wrap: anywhere; }
   .entry-subtitle { display: block; margin-top: 2px; color: var(--muted); font-size: 13px; line-height: 1.5; }
-  time { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; transition: opacity 140ms ease; }
+  time { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .entry-link:hover { color: inherit; }
-  @media (hover: hover) and (pointer: fine) and (min-width: 520px) {
-    .year-groups:has(li:hover) li:not(:hover) .entry-title,
-    .year-groups:has(li:hover) li:not(:hover) time { opacity: .3; }
-  }
   .empty-state { padding-top: 14px; border-top: 1px solid var(--rule); color: var(--muted); }
   @media (max-width: 600px) {
     .year-group { grid-template-columns: 50px minmax(0, 1fr); gap: 12px; }
     .entry { gap: 12px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .entry-title, time { transition: none; }
   }
 </style>

@@ -1,0 +1,56 @@
+---
+import "../styles/global.css";
+import "../styles/reading.css";
+import LocalTime from "../components/LocalTime.astro";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const source = import.meta.env.PUBLIC_READING_DATA_URL?.trim();
+const sample = !source && import.meta.env.DEV;
+const dataRoot = source || (sample ? `${base}/reading-sample/` : "");
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Qianyue Wu’s reading log in statistics and machine learning." />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <title>Reading Log · Qianyue Wu</title>
+  </head>
+  <body>
+    <main class="reading" data-root={dataRoot}>
+      <a class="index-link" href={`${base}/`}><span aria-hidden="true">←</span> Index</a>
+      <header>
+        <h1>Reading Log</h1>
+        <p class="tagline">Qianyue Wu{sample && " · Sample data"}</p>
+      </header>
+
+      <section aria-labelledby="summary-title">
+        <h2 id="summary-title">Summary</h2>
+        <div id="summary" class="fade-list" aria-live="polite">
+          {dataRoot ? <p class="notice">Loading…</p> : <p class="notice">No reading records yet.</p>}
+        </div>
+      </section>
+
+      <section id="archive" class="fade-list" aria-labelledby="archive-title" hidden>
+        <h2 id="archive-title">Archive</h2>
+        <details id="papers">
+          <summary class="fade-row"><span>Papers</span></summary>
+          <div id="library"></div>
+        </details>
+        <details id="daily">
+          <summary class="fade-row"><span>Daily</span></summary>
+          <div id="calendar"></div>
+        </details>
+      </section>
+
+      <LocalTime />
+    </main>
+    <script>
+      import { mountReadingLog } from "../lib/reading-log";
+      const root = document.querySelector<HTMLElement>(".reading")?.dataset.root;
+      if (root) mountReadingLog(root);
+    </script>
+  </body>
+</html>

@@ -40,11 +40,34 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-r
 
 section { margin-top: 40px; }
 h2 { color: #66655f; margin-bottom: 9px; }
-.interests-copy { padding-top: 12px; border-top: 1px solid var(--rule); }
+.link-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-top: 1px solid var(--rule);
+  text-decoration: none;
+}
+.link-row .link-meta { font-size: 13px; color: var(--muted); }
+.link-row:hover { color: inherit; }
+
+/* Keep rules and headings steady. Fade only the other rows in this list. */
+.fade-row > *,
+summary.fade-row::after { transition: opacity 140ms ease; }
+
+@media (hover: hover) and (pointer: fine) and (min-width: 520px) {
+  .year-groups:has(li:hover) li:not(:hover) .fade-row:not(:focus-visible) > *,
+  .fade-list:has(> .fade-row:hover) > .fade-row:not(:hover, :focus-visible) > *,
+  .fade-list:has(> details > summary:hover) > details > summary:not(:hover, :focus-visible) > *,
+  .fade-list:has(> details > summary:hover) > details > summary:not(:hover, :focus-visible)::after {
+    opacity: .3;
+  }
+}
 @media (max-width: 600px) {
   main { padding-top: 48px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  a { transition: none; }
+  a, .fade-row > *, summary.fade-row::after { transition: none; }
 }

@@ -23,6 +23,15 @@ Run `npm run build` to check and build the site, or `npm run preview` to preview
 - Research and education: `src/data/profile.ts`
 - Typography and layout: `src/styles/global.css`
 
+## Reading Log
+
+Open `/reading/` in development to preview the fictional records in `src/fixtures/reading/`.
+Only the development server exposes the sample endpoints. A production build with no data URL shows an empty state.
+
+Set `PUBLIC_READING_DATA_URL` at build time to the public v1 directory containing `summary.json`, `papers.json`, `index.json` and `daily/YYYY-MM.json`. This value is public. Never include credentials. For a separate origin, allow anonymous GET requests from the homepage.
+
+The page loads Summary first and fetches Papers and Daily on demand. All published records are accessible even when collapsed. Filter private items before publishing.
+
 ## Design inspiration
 
 The minimal layout and typography are inspired by [Benji Taylor](https://benji.org/) and [Ben Sage](https://sage.me/).

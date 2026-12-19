@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "papers": [
+    {
+      "title": "How Sampling Changes the Geometry of a Kernel Matrix",
+      "authors": ["Nora Chen", "Felix Wu"]
+    },
+    {
+      "title": "Reading Curves in Small Samples",
+      "authors": ["Iris Park"]
+    },
+    {
+      "title": "Stable Attention in Long Sequences",
+      "authors": ["Mira Lin", "Evan Xu", "Lena Ortiz"]
+    },
+    {
+      "title": "随机投影与高维数据的几何结构",
+      "authors": ["林晨", "周宇"]
+    }
+  ]
+}
