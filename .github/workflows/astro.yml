@@ -25,6 +25,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
+  PUBLIC_READING_DATA_URL: "https://raw.githubusercontent.com/wuqianyue09/wqy-reading-log/main/v1/"
   BUILD_PATH: "." # default value when not using subfolders
   # BUILD_PATH: subfolder
 
